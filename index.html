@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Code Sakura — A Sakura Tree Grown From Code</title>
+  <meta name="description" content="POV: your imagination grows a sakura out of code. 22s 1080×1920 procedural 3D sakura tree animation with original felt-piano soundtrack & typing SFX." />
+  <meta property="og:title" content="Code Sakura — A Sakura Tree Grown From Code" />
+  <meta property="og:description" content="Seed → Wireframe Skeleton → Living Wood → Full Bloom → Swirling Petals." />
+  <meta property="og:type" content="video.other" />
+  <meta property="og:url" content="https://bhaskrrr.github.io/code-sakura/" />
+  <meta property="og:image" content="https://bhaskrrr.github.io/code-sakura/poster.jpg" />
+  <meta property="og:video" content="https://bhaskrrr.github.io/code-sakura/code_sakura_full.mp4" />
+  <meta property="og:video:type" content="video/mp4" />
+  <meta property="og:video:width" content="1080" />
+  <meta property="og:video:height" content="1920" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Code Sakura — A Sakura Tree Grown From Code" />
+  <meta name="twitter:image" content="https://bhaskrrr.github.io/code-sakura/poster.jpg" />
+  <style>
+    :root {
+      --bg: #050509;
+      --card: rgba(13, 14, 22, 0.88);
+      --border: rgba(255, 255, 255, 0.11);
+      --pink: #ff9ebb;
+      --pink-soft: #ffd1e1;
+      --mint: #48e894;
+      --text: #f3f5fc;
+      --muted: #98a0bc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 10%, rgba(255, 130, 178, 0.09), transparent 65%),
+        radial-gradient(ellipse 65% 50% at 50% 95%, rgba(72, 232, 148, 0.05), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Soft drifting background sakura petals */
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .petal {
+      position: absolute;
+      top: -24px;
+      width: 10px;
+      height: 14px;
+      background: radial-gradient(circle at 35% 30%, #ffe3ee, #ff96bb 75%);
+      border-radius: 75% 25% 70% 30% / 75% 35% 65% 25%;
+      opacity: 0.42;
+      filter: blur(0.4px);
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.45; }
+      90%  { opacity: 0.35; }
+      100% { transform: translate3d(var(--drift, 80px), 108vh, 0) rotate(var(--spin, 420deg)); opacity: 0; }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 158, 187, 0.28);
+      background: rgba(255, 158, 187, 0.08);
+      color: var(--pink-soft);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+    }
+    h1 {
+      font-size: clamp(26px, 4.8vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #ffffff 30%, #ffd1e1 70%, #ff9ebb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: clamp(14px, 2.2vw, 16px);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Video showcase card */
+    .stage {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.65),
+        0 0 60px rgba(255, 148, 192, 0.08);
+      backdrop-filter: blur(12px);
+    }
+    .win-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(9, 10, 16, 0.92);
+    }
+    .lights { display: flex; gap: 7px; }
+    .lights span { width: 11px; height: 11px; border-radius: 50%; }
+    .lights .r { background: #ff5f57; }
+    .lights .y { background: #febc2e; }
+    .lights .g { background: #28c840; }
+    .win-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #dde2f4;
+      letter-spacing: 0.01em;
+    }
+    .win-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .video-wrap {
+      position: relative;
+      background: #020205;
+      aspect-ratio: 9 / 16;
+      width: 100%;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .sound-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(10, 11, 18, 0.72);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .sound-btn:hover {
+      background: rgba(255, 158, 187, 0.22);
+      border-color: rgba(255, 158, 187, 0.55);
+      transform: translateY(-1px);
+    }
+
+    /* Action buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(20, 22, 34, 0.9);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 158, 187, 0.45);
+      background: rgba(30, 32, 48, 0.95);
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #f06d9c, #ff9ebb);
+      color: #160912;
+      border-color: transparent;
+      box-shadow: 0 8px 26px rgba(255, 130, 178, 0.28);
+    }
+    .btn.primary:hover {
+      box-shadow: 0 10px 32px rgba(255, 130, 178, 0.42);
+    }
+
+    /* Code preview window */
+    .code-card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+    }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 11, 18, 0.95);
+      overflow-x: auto;
+    }
+    .tab {
+      background: transparent;
+      border: none;
+      border-top: 2px solid transparent;
+      color: var(--muted);
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .tab.active {
+      color: #fff;
+      background: rgba(18, 19, 29, 0.95);
+      border-top-color: var(--accent, var(--pink));
+    }
+    pre {
+      margin: 0;
+      padding: 18px 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #dce2f4;
+      overflow-x: auto;
+      background: #101119;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      margin-top: 8px;
+    }
+    footer a {
+      color: var(--pink-soft);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(20, 22, 34, 0.95);
+      border: 1px solid rgba(72, 232, 148, 0.45);
+      color: #e9fff3;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 20;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <div class="badge"><span class="dot"></span> 1080×1920 · 30 FPS · Original Audio</div>
+      <h1>Code Sakura</h1>
+      <p class="subtitle">POV: your imagination grows a full sakura tree out of code — from glowing seed and wireframe skeleton to living wood, full bloom, and swirling petals.</p>
+    </header>
+
+    <section class="stage" aria-label="Code Sakura Video Player">
+      <div class="win-bar">
+        <div class="lights"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+        <div class="win-title">Code_Sakura.mp4</div>
+        <div class="win-meta">00:22</div>
+      </div>
+      <div class="video-wrap">
+        <video id="vid" src="./code_sakura_full.mp4" poster="./poster.jpg" controls autoplay loop muted playsinline preload="metadata"></video>
+        <button id="soundBtn" class="sound-btn" type="button" aria-label="Toggle sound">🔇 Tap for sound</button>
+      </div>
+    </section>
+
+    <div class="actions">
+      <a class="btn primary" href="./code_sakura_full.mp4" download="Code_Sakura_1080x1920.mp4">⬇ Download MP4 (18 MB)</a>
+      <button class="btn" id="copyBtn" type="button">🔗 Copy Share Link</button>
+      <a class="btn" href="./final_sheet.png" target="_blank" rel="noopener">🖼 Contact Sheet</a>
+      <a class="btn" href="https://github.com/Bhaskrrr/code-sakura" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+
+    <section class="code-card" aria-label="Source Code Shown in Video">
+      <div class="tabs">
+        <button class="tab active" data-file="index.html" style="--accent:#f07178">index.html</button>
+        <button class="tab" data-file="style.css" style="--accent:#64b5f6">style.css</button>
+        <button class="tab" data-file="sakura.js" style="--accent:#ffd166">sakura.js</button>
+      </div>
+      <pre id="codeView"></pre>
+    </section>
+
+    <footer>
+      Seed → Skeleton → Wood → Blossoms → Petals · Hosted via <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Link copied!</div>
+
+  <script>
+    // Soft ambient petals
+    const petalsEl = document.getElementById("petals");
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement("span");
+      p.className = "petal";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.animationDuration = (11 + Math.random() * 12).toFixed(2) + "s";
+      p.style.animationDelay = (-Math.random() * 18).toFixed(2) + "s";
+      p.style.setProperty("--drift", (Math.random() * 160 - 80).toFixed(0) + "px");
+      p.style.setProperty("--spin", (280 + Math.random() * 340).toFixed(0) + "deg");
+      const s = (0.6 + Math.random() * 0.75).toFixed(2);
+      p.style.width = (10 * s) + "px";
+      p.style.height = (13 * s) + "px";
+      petalsEl.appendChild(p);
+    }
+
+    // Sound toggle for autoplay compatibility
+    const vid = document.getElementById("vid");
+    const soundBtn = document.getElementById("soundBtn");
+    function syncSoundLabel() {
+      soundBtn.textContent = vid.muted ? "🔇 Tap for sound" : "🔊 Sound on";
+    }
+    soundBtn.addEventListener("click", () => {
+      vid.muted = !vid.muted;
+      if (!vid.muted) vid.play().catch(() => {});
+      syncSoundLabel();
+    });
+    vid.addEventListener("volumechange", syncSoundLabel);
+
+    // Copy public link
+    const toast = document.getElementById("toast");
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const tmp = document.createElement("input");
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        tmp.remove();
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    });
+
+    // Tabbed viewer loading exact source files
+    const codeView = document.getElementById("codeView");
+    const cache = {};
+    async function loadFile(name) {
+      if (!cache[name]) {
+        const res = await fetch("./src/" + name);
+        cache[name] = res.ok ? await res.text() : "// Could not load " + name;
+      }
+      codeView.textContent = cache[name];
+    }
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        loadFile(btn.dataset.file);
+      });
+    });
+    loadFile("index.html");
+  </script>
+</body>
+</html>

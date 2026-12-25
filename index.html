@@ -338,16 +338,22 @@
       <a class="btn primary" href="./code_sakura_full.mp4" download="Code_Sakura_1080x1920.mp4">⬇ Download MP4 (18 MB)</a>
       <button class="btn" id="copyBtn" type="button">🔗 Copy Share Link</button>
       <a class="btn" href="./final_sheet.png" target="_blank" rel="noopener">🖼 Contact Sheet</a>
+      <a class="btn" href="https://github.com/Bhaskrrr/code-sakura/tree/main/generator" target="_blank" rel="noopener">🧩 Full Generator Code</a>
       <a class="btn" href="https://github.com/Bhaskrrr/code-sakura" target="_blank" rel="noopener">GitHub Repo</a>
     </div>
 
-    <section class="code-card" aria-label="Source Code Shown in Video">
+    <section class="code-card" aria-label="Full Source Code">
       <div class="tabs">
-        <button class="tab active" data-file="index.html" style="--accent:#f07178">index.html</button>
-        <button class="tab" data-file="style.css" style="--accent:#64b5f6">style.css</button>
-        <button class="tab" data-file="sakura.js" style="--accent:#ffd166">sakura.js</button>
+        <button class="tab active" data-path="./src/index.html" style="--accent:#f07178">index.html</button>
+        <button class="tab" data-path="./src/style.css" style="--accent:#64b5f6">style.css</button>
+        <button class="tab" data-path="./src/sakura.js" style="--accent:#ffd166">sakura.js</button>
+        <button class="tab" data-path="./generator/sakura_tree.py" style="--accent:#ff9ebb">sakura_tree.py</button>
+        <button class="tab" data-path="./generator/sakura_renderer.py" style="--accent:#48e894">sakura_renderer.py</button>
+        <button class="tab" data-path="./generator/sakura_audio.py" style="--accent:#c792ea">sakura_audio.py</button>
+        <button class="tab" data-path="./generator/code_script.py" style="--accent:#82aaff">code_script.py</button>
+        <button class="tab" data-path="./generator/render_video.py" style="--accent:#f78c6c">render_video.py</button>
       </div>
-      <pre id="codeView"></pre>
+      <pre id="codeView" style="max-height: 520px; overflow-y: auto;"></pre>
     </section>
 
     <footer>
@@ -405,24 +411,25 @@
       setTimeout(() => toast.classList.remove("show"), 2000);
     });
 
-    // Tabbed viewer loading exact source files
+    // Tabbed viewer loading exact source files & full Python generator
     const codeView = document.getElementById("codeView");
     const cache = {};
-    async function loadFile(name) {
-      if (!cache[name]) {
-        const res = await fetch("./src/" + name);
-        cache[name] = res.ok ? await res.text() : "// Could not load " + name;
+    async function loadFile(path) {
+      if (!cache[path]) {
+        const res = await fetch(path);
+        cache[path] = res.ok ? await res.text() : "// Could not load " + path;
       }
-      codeView.textContent = cache[name];
+      codeView.textContent = cache[path];
+      codeView.scrollTop = 0;
     }
     document.querySelectorAll(".tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        loadFile(btn.dataset.file);
+        loadFile(btn.dataset.path);
       });
     });
-    loadFile("index.html");
+    loadFile("./src/index.html");
   </script>
 </body>
 </html>
